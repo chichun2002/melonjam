@@ -6,6 +6,7 @@
 [node name="Light" type="Node3D" unique_id=375538510]
 script = ExtResource("1_d1ucm")
 emission = 0.4
+flicker = false
 
 [node name="door_light_final" parent="." unique_id=1062342725 instance=ExtResource("1_q1r0e")]
 unique_name_in_owner = true
