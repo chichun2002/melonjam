@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ccgmx8dcgeh31"]
 
-[ext_resource type="PackedScene" uid="uid://ddc8k6gybq8ur" path="res://character_body_3d.tscn" id="1_uhqqe"]
-[ext_resource type="PackedScene" uid="uid://c5ntxsbxcqydr" path="res://camera_room.tscn" id="2_ia1lp"]
+[ext_resource type="PackedScene" uid="uid://ddc8k6gybq8ur" path="res://player/character_body_3d.tscn" id="1_uhqqe"]
+[ext_resource type="PackedScene" uid="uid://c5ntxsbxcqydr" path="res://monitors/camera_room.tscn" id="2_ia1lp"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_uhqqe"]
 

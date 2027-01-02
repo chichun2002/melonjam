@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ddc8k6gybq8ur"]
 
-[ext_resource type="Script" uid="uid://82l1c27xikiy" path="res://character_body_3d.gd" id="1_iwpo4"]
+[ext_resource type="Script" uid="uid://82l1c27xikiy" path="res://player/character_body_3d.gd" id="1_iwpo4"]
+[ext_resource type="Script" uid="uid://dqr0vl6dalelp" path="res://components/pausable.gd" id="2_fb3t6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uhqqe"]
 
@@ -11,6 +12,13 @@ albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_iwpo4"]
 material = SubResource("StandardMaterial3D_fb3t6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mnqxv"]
+transparency = 4
+albedo_color = Color(0, 1, 1, 0.39215687)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_y11u8"]
+material = SubResource("StandardMaterial3D_mnqxv")
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1749752650]
 script = ExtResource("1_iwpo4")
@@ -39,3 +47,11 @@ unique_name_in_owner = true
 [node name="Direction" type="MeshInstance3D" parent="Debug" unique_id=1761677427]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -4.371139e-08, -1)
 mesh = SubResource("PrismMesh_iwpo4")
+
+[node name="Pausable" type="Node3D" parent="." unique_id=1023927104 node_paths=PackedStringArray("body_mesh")]
+script = ExtResource("2_fb3t6")
+body_mesh = NodePath("../MeshInstance3D")
+metadata/_custom_type_script = "uid://dqr0vl6dalelp"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pausable" unique_id=1581205016]
+mesh = SubResource("CapsuleMesh_y11u8")

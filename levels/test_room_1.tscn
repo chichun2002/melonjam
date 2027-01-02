@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://l1bt23q7aa6f"]
+
+[ext_resource type="PackedScene" uid="uid://d0eisgacc73ki" path="res://objects/plate.tscn" id="1_8g4gg"]
+[ext_resource type="Script" uid="uid://c824bj5a435a6" path="res://monitors/camera_room.gd" id="2_82yi0"]
+[ext_resource type="Script" uid="uid://cig5annbd227y" path="res://monitors/dynamic_camera.gd" id="2_v4pj3"]
+[ext_resource type="PackedScene" uid="uid://ryuddljgllj6" path="res://monitors/monitor.tscn" id="3_2pnme"]
+[ext_resource type="PackedScene" uid="uid://ddc8k6gybq8ur" path="res://player/character_body_3d.tscn" id="4_v4pj3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_d20nr"]
+size = Vector3(7, 3, 6)
+
+[node name="TestRoom1" type="Node3D" unique_id=1889080094]
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=538095801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+use_collision = true
+flip_faces = true
+mesh = SubResource("BoxMesh_d20nr")
+
+[node name="Plate" parent="." unique_id=1438288496 instance=ExtResource("1_8g4gg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1.8254635)
+
+[node name="Plate2" parent="." unique_id=1929525045 instance=ExtResource("1_8g4gg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8254635)
+
+[node name="Plate3" parent="." unique_id=587608609 instance=ExtResource("1_8g4gg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1.8254635)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1327021856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7613266, 0)
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1370248612]
+transform = Transform3D(0.7342707, 0.33675817, -0.5894408, -0.040018305, 0.8882466, 0.4576202, 0.67767626, -0.3124287, 0.66568995, -3.3322988, 3.0128543, 2.9700327)
+fov = 42.828274
+
+[node name="Camera2" type="Camera3D" parent="." unique_id=98504506]
+transform = Transform3D(-1, -5.7530464e-08, 6.582543e-08, 0, 0.7529552, 0.6580718, -8.742278e-08, 0.6580718, -0.7529552, 0, 2.8253202, -2.8419695)
+
+[node name="Camera3" type="Camera3D" parent="." unique_id=361790781]
+transform = Transform3D(-4.3711385e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 0, -0.28905258, 2.8931696, 1.6969113e-07)
+fov = 132.1875
+
+[node name="Camera4" type="Camera3D" parent="." unique_id=1307645943 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.82156664, 0.57011247, 0, -0.57011247, 0.82156664, 0.06830692, 2.3164225, 2.659219)
+script = ExtResource("2_v4pj3")
+target = NodePath("../CharacterBody3D")
+
+[node name="CameraRoom" type="Node3D" parent="." unique_id=50006319 node_paths=PackedStringArray("monitors", "cameras")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57071304, 0, -12.651592)
+script = ExtResource("2_82yi0")
+monitors = [NodePath("Scene/Monitor"), NodePath("Scene/Monitor2"), NodePath("Scene/Monitor3"), NodePath("Scene/Monitor4")]
+cameras = [NodePath("../Camera"), NodePath("../Camera2"), NodePath("../Camera3"), NodePath("../Camera4")]
+
+[node name="Scene" type="Node3D" parent="CameraRoom" unique_id=531676963]
+
+[node name="Monitor" parent="CameraRoom/Scene" unique_id=1899737783 instance=ExtResource("3_2pnme")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21547449, 0.28926957, 0)
+
+[node name="Monitor2" parent="CameraRoom/Scene" unique_id=1557625691 instance=ExtResource("3_2pnme")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5153417, 0.26908022, 0)
+
+[node name="Monitor3" parent="CameraRoom/Scene" unique_id=1796984674 instance=ExtResource("3_2pnme")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21083379, -0.2622009, 0)
+
+[node name="Monitor4" parent="CameraRoom/Scene" unique_id=213613944 instance=ExtResource("3_2pnme")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5247977, -0.2603125, 0)
+
+[node name="Room" type="CSGBox3D" parent="CameraRoom/Scene" unique_id=2103843150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27368832, 0.59618735, 1.1391954)
+flip_faces = true
+size = Vector3(3.8364258, 3.36969, 3.290039)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="CameraRoom/Scene" unique_id=1731161798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0815194, 1.4657679)
+
+[node name="Main" type="Camera3D" parent="CameraRoom" unique_id=1162521144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09679937, 0, 0.99144924)
+current = true
+
+[node name="CharacterBody3D" parent="." unique_id=1749752650 instance=ExtResource("4_v4pj3")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -0.71673816, 1, 0.5955229)
+collision_layer = 3
