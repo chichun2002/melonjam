@@ -56,7 +56,7 @@ func set_emission(value: float) -> void:
 
 func on_plate_changed(pressed: bool) -> void:
 	is_on = !pressed
-	set_emission(0.0 if is_on else 0.0)
+	set_emission(emission if is_on else 0.0)
 
 func _process(delta: float) -> void:
 	time += delta

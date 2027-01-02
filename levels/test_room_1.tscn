@@ -33,19 +33,16 @@ transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, 0, -3.1032116)
 transform = Transform3D(0.99999654, -0.00090624945, -0.0024672078, -0.00246814, -0.0010261538, -0.9999964, 0.000903707, 0.99999905, -0.0010283936, -0.5359771, 2.2771, -3.0072792)
 emission = 0.2
 trigger = NodePath("../../Plate")
-flicker = false
 
 [node name="Light2" parent="Level" unique_id=1255523985 node_paths=PackedStringArray("trigger") instance=ExtResource("3_uhs4k")]
 transform = Transform3D(0.99999654, -0.00090624945, -0.0024672078, -0.00246814, -0.0010261538, -0.9999964, 0.000903707, 0.99999905, -0.0010283936, -0.0034637153, 2.2771, -3.0072792)
 emission = 0.2
 trigger = NodePath("../../Plate2")
-flicker = false
 
 [node name="Light3" parent="Level" unique_id=1639960990 node_paths=PackedStringArray("trigger") instance=ExtResource("3_uhs4k")]
 transform = Transform3D(0.99999654, -0.00090624945, -0.0024672078, -0.00246814, -0.0010261538, -0.9999964, 0.000903707, 0.99999905, -0.0010283936, 0.61331743, 2.2771, -3.0072792)
 emission = 0.2
 trigger = NodePath("../../Plate3")
-flicker = false
 
 [node name="Plate" parent="." unique_id=1438288496 instance=ExtResource("1_8g4gg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1.8254635)
