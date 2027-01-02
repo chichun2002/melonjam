@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cmwgo0vbiaops"]
+
+[ext_resource type="Script" uid="uid://dqr0vl6dalelp" path="res://components/pausable.gd" id="1_dxymd"]
+
+[node name="Pausable" type="Node3D" unique_id=1995851729]
+script = ExtResource("1_dxymd")

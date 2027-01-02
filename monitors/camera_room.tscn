@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c5ntxsbxcqydr"]
 
-[ext_resource type="PackedScene" uid="uid://ryuddljgllj6" path="res://monitor.tscn" id="1_akpq0"]
-[ext_resource type="Script" uid="uid://c824bj5a435a6" path="res://camera_room.gd" id="1_gth5r"]
+[ext_resource type="PackedScene" uid="uid://ryuddljgllj6" path="res://monitors/monitor.tscn" id="1_akpq0"]
+[ext_resource type="Script" uid="uid://c824bj5a435a6" path="res://monitors/camera_room.gd" id="1_gth5r"]
 
 [node name="CameraRoom" type="Node3D" unique_id=50006319 node_paths=PackedStringArray("monitors")]
 script = ExtResource("1_gth5r")

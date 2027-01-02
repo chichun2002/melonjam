@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://byc1kwoh8ynqq"]
+
+[ext_resource type="Script" uid="uid://dxyofmipum07x" path="res://objects/light.gd" id="1_d1ucm"]
+[ext_resource type="PackedScene" uid="uid://ohumwcvt6w5l" path="res://assets/glb/door_light_final.glb" id="1_q1r0e"]
+
+[node name="Light" type="Node3D" unique_id=375538510]
+script = ExtResource("1_d1ucm")
+emission = 0.4
+flicker = false
+
+[node name="door_light_final" parent="." unique_id=1062342725 instance=ExtResource("1_q1r0e")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 0, 1.0000001, 0, -1.0000001, 0, 0, 0, 0)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=986970839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08495286, 0)
+light_color = Color(0.95, 0.75, 0.1, 1)
+shadow_enabled = true
+omni_range = 20.0

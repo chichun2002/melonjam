@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b0txx1l2pi5yu"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_hbkm7"]
+
+[sub_resource type="Sky" id="Sky_uhs4k"]
+sky_material = SubResource("PhysicalSkyMaterial_hbkm7")
+
+[sub_resource type="Environment" id="Environment_uhs4k"]
+background_mode = 2
+sky = SubResource("Sky_uhs4k")
+ssao_radius = 2.94
+ssao_intensity = 13.59
+ssao_light_affect = 0.23
+sdfgi_min_cell_size = 9.765625e-05
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" unique_id=1370424738]
+environment = SubResource("Environment_uhs4k")
