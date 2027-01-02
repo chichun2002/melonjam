@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dayu1yyid6ifu"]
+
+[ext_resource type="PackedScene" uid="uid://ohumwcvt6w5l" path="res://assets/glb/door_light_final.glb" id="1_c4ee5"]
+
+[node name="door_light_final" unique_id=1062342725 instance=ExtResource("1_c4ee5")]
+
+[node name="housing" parent="door_light" parent_id_path=PackedInt32Array(169151876) index="0" unique_id=1707022666]
+layers = 4
+
+[node name="lens" parent="door_light" parent_id_path=PackedInt32Array(169151876) index="1" unique_id=656789785]
+layers = 4

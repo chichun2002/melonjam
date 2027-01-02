@@ -2,15 +2,50 @@
 
 [ext_resource type="PackedScene" uid="uid://d0eisgacc73ki" path="res://objects/plate.tscn" id="1_8g4gg"]
 [ext_resource type="PackedScene" uid="uid://4lfcbncrxj05" path="res://objects/room_with_doorway.tscn" id="1_uss2t"]
+[ext_resource type="Script" uid="uid://17uampcgo6d2" path="res://levels/test_room_1.gd" id="1_w2ani"]
 [ext_resource type="Script" uid="uid://c824bj5a435a6" path="res://monitors/camera_room.gd" id="2_82yi0"]
+[ext_resource type="PackedScene" uid="uid://bnvf3vd3h0442" path="res://objects/slide_door.tscn" id="2_nxpuo"]
 [ext_resource type="Script" uid="uid://cig5annbd227y" path="res://monitors/dynamic_camera.gd" id="2_v4pj3"]
 [ext_resource type="PackedScene" uid="uid://ryuddljgllj6" path="res://monitors/monitor.tscn" id="3_2pnme"]
+[ext_resource type="PackedScene" uid="uid://byc1kwoh8ynqq" path="res://objects/light.tscn" id="3_uhs4k"]
 [ext_resource type="PackedScene" uid="uid://ddc8k6gybq8ur" path="res://player/character_body_3d.tscn" id="4_v4pj3"]
+[ext_resource type="PackedScene" uid="uid://b0txx1l2pi5yu" path="res://world_environment.tscn" id="9_hbkm7"]
 
-[node name="TestRoom1" type="Node3D" unique_id=1889080094]
+[sub_resource type="FogMaterial" id="FogMaterial_w2ani"]
+density = 0.4
 
-[node name="RoomWithDoorway" parent="." unique_id=26437221 instance=ExtResource("1_uss2t")]
+[node name="TestRoom1" type="Node3D" unique_id=1889080094 node_paths=PackedStringArray("plate1", "plate2", "plate3", "door")]
+script = ExtResource("1_w2ani")
+plate1 = NodePath("Plate")
+plate2 = NodePath("Plate2")
+plate3 = NodePath("Plate3")
+door = NodePath("Level/SlideDoor")
+
+[node name="Level" type="Node3D" parent="." unique_id=287485484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29223967, 0, 0.0069389343)
+
+[node name="RoomWithDoorway" parent="Level" unique_id=26437221 instance=ExtResource("1_uss2t")]
+
+[node name="SlideDoor" parent="Level" unique_id=516836813 instance=ExtResource("2_nxpuo")]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, 0, -3.1032116)
+
+[node name="Light" parent="Level" unique_id=375538510 node_paths=PackedStringArray("trigger") instance=ExtResource("3_uhs4k")]
+transform = Transform3D(0.99999654, -0.00090624945, -0.0024672078, -0.00246814, -0.0010261538, -0.9999964, 0.000903707, 0.99999905, -0.0010283936, -0.5359771, 2.2771, -3.0072792)
+emission = 0.2
+trigger = NodePath("../../Plate")
+flicker = false
+
+[node name="Light2" parent="Level" unique_id=1255523985 node_paths=PackedStringArray("trigger") instance=ExtResource("3_uhs4k")]
+transform = Transform3D(0.99999654, -0.00090624945, -0.0024672078, -0.00246814, -0.0010261538, -0.9999964, 0.000903707, 0.99999905, -0.0010283936, -0.0034637153, 2.2771, -3.0072792)
+emission = 0.2
+trigger = NodePath("../../Plate2")
+flicker = false
+
+[node name="Light3" parent="Level" unique_id=1639960990 node_paths=PackedStringArray("trigger") instance=ExtResource("3_uhs4k")]
+transform = Transform3D(0.99999654, -0.00090624945, -0.0024672078, -0.00246814, -0.0010261538, -0.9999964, 0.000903707, 0.99999905, -0.0010283936, 0.61331743, 2.2771, -3.0072792)
+emission = 0.2
+trigger = NodePath("../../Plate3")
+flicker = false
 
 [node name="Plate" parent="." unique_id=1438288496 instance=ExtResource("1_8g4gg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1.8254635)
@@ -20,9 +55,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8254635)
 
 [node name="Plate3" parent="." unique_id=587608609 instance=ExtResource("1_8g4gg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1.8254635)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1327021856]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7613266, 0)
 
 [node name="Camera" type="Camera3D" parent="." unique_id=1370248612]
 transform = Transform3D(0.7342707, 0.33675817, -0.5894408, -0.040018305, 0.8882466, 0.4576202, 0.67767626, -0.3124287, 0.66568995, -3.3322988, 3.0128543, 2.9700327)
@@ -75,3 +107,21 @@ current = true
 [node name="CharacterBody3D" parent="." unique_id=1749752650 instance=ExtResource("4_v4pj3")]
 transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, -0.71673816, 1, 0.5955229)
 collision_layer = 3
+
+[node name="WorldEnvironment" parent="." unique_id=1370424738 instance=ExtResource("9_hbkm7")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=876208045]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.8, -10)
+light_color = Color(1, 0.81960785, 0.4509804, 1)
+light_energy = 12.0
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_normal_bias = 0.2
+spot_range = 18.0
+spot_attenuation = 0.6
+spot_angle = 35.0
+
+[node name="FogVolume" type="FogVolume" parent="." unique_id=1255549722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -7.2)
+size = Vector3(2, 3, 6)
+material = SubResource("FogMaterial_w2ani")

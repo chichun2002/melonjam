@@ -54,4 +54,5 @@ body_mesh = NodePath("../MeshInstance3D")
 metadata/_custom_type_script = "uid://dqr0vl6dalelp"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Pausable" unique_id=1581205016]
+cast_shadow = 0
 mesh = SubResource("CapsuleMesh_y11u8")

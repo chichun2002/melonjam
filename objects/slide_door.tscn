@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bnvf3vd3h0442"]
+
+[ext_resource type="Script" uid="uid://cpjlsabjcgx3t" path="res://objects/slide_door.gd" id="1_7wgwb"]
+
+[node name="SlideDoor" type="Node3D" unique_id=516836813]
+script = ExtResource("1_7wgwb")
+
+[node name="Left" type="CSGBox3D" parent="." unique_id=1957486651]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0)
+use_collision = true
+size = Vector3(1, 2, 0.1)
+
+[node name="Right" type="CSGBox3D" parent="." unique_id=1269140046]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1, 0)
+use_collision = true
+size = Vector3(1, 2, 0.1)
