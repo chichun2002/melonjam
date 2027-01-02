@@ -1,21 +1,16 @@
 [gd_scene format=3 uid="uid://l1bt23q7aa6f"]
 
 [ext_resource type="PackedScene" uid="uid://d0eisgacc73ki" path="res://objects/plate.tscn" id="1_8g4gg"]
+[ext_resource type="PackedScene" uid="uid://4lfcbncrxj05" path="res://objects/room_with_doorway.tscn" id="1_uss2t"]
 [ext_resource type="Script" uid="uid://c824bj5a435a6" path="res://monitors/camera_room.gd" id="2_82yi0"]
 [ext_resource type="Script" uid="uid://cig5annbd227y" path="res://monitors/dynamic_camera.gd" id="2_v4pj3"]
 [ext_resource type="PackedScene" uid="uid://ryuddljgllj6" path="res://monitors/monitor.tscn" id="3_2pnme"]
 [ext_resource type="PackedScene" uid="uid://ddc8k6gybq8ur" path="res://player/character_body_3d.tscn" id="4_v4pj3"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_d20nr"]
-size = Vector3(7, 3, 6)
-
 [node name="TestRoom1" type="Node3D" unique_id=1889080094]
 
-[node name="CSGMesh3D" type="CSGMesh3D" parent="." unique_id=538095801]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-use_collision = true
-flip_faces = true
-mesh = SubResource("BoxMesh_d20nr")
+[node name="RoomWithDoorway" parent="." unique_id=26437221 instance=ExtResource("1_uss2t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29223967, 0, 0.0069389343)
 
 [node name="Plate" parent="." unique_id=1438288496 instance=ExtResource("1_8g4gg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1.8254635)
@@ -46,7 +41,7 @@ script = ExtResource("2_v4pj3")
 target = NodePath("../CharacterBody3D")
 
 [node name="CameraRoom" type="Node3D" parent="." unique_id=50006319 node_paths=PackedStringArray("monitors", "cameras")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57071304, 0, -12.651592)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.853054, 0, 11.7417145)
 script = ExtResource("2_82yi0")
 monitors = [NodePath("Scene/Monitor"), NodePath("Scene/Monitor2"), NodePath("Scene/Monitor3"), NodePath("Scene/Monitor4")]
 cameras = [NodePath("../Camera"), NodePath("../Camera2"), NodePath("../Camera3"), NodePath("../Camera4")]
