@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c5ntxsbxcqydr"]
+
+[ext_resource type="PackedScene" uid="uid://ryuddljgllj6" path="res://monitor.tscn" id="1_akpq0"]
+[ext_resource type="Script" uid="uid://c824bj5a435a6" path="res://camera_room.gd" id="1_gth5r"]
+
+[node name="CameraRoom" type="Node3D" unique_id=50006319 node_paths=PackedStringArray("monitors")]
+script = ExtResource("1_gth5r")
+monitors = [NodePath("Scene/Monitor"), NodePath("Scene/Monitor2"), NodePath("Scene/Monitor3")]
+
+[node name="Scene" type="Node3D" parent="." unique_id=531676963]
+
+[node name="Monitor" parent="Scene" unique_id=1899737783 instance=ExtResource("1_akpq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6611662, 0.42391407, 0)
+
+[node name="Monitor2" parent="Scene" unique_id=1557625691 instance=ExtResource("1_akpq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.069649994, 0.13783169, 0)
+
+[node name="Monitor3" parent="Scene" unique_id=1796984674 instance=ExtResource("1_akpq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.80957556, 0.42508894, 0)
+
+[node name="Room" type="CSGBox3D" parent="Scene" unique_id=2103843150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27368832, 0.59618735, 1.1391954)
+flip_faces = true
+size = Vector3(3.8364258, 3.36969, 3.290039)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Scene" unique_id=1731161798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0815194, 1.4657679)
+
+[node name="Main" type="Camera3D" parent="." unique_id=1162521144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09679937, 0, 0.99144924)
+current = true
